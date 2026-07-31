@@ -1,0 +1,8 @@
+bin/
+coverage.out
+run/
+data/
+# Benchmark output from ad-hoc runs. The committed results live in a named directory
+# (results/2026-07-30-m4pro), so timestamped scratch runs are ignored rather than
+# accumulating in the repo.
+results/run-*/
