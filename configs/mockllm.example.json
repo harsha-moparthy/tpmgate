@@ -1,0 +1,104 @@
+{
+  "listen": "127.0.0.1:9101",
+  "admin_listen": "127.0.0.1:9191",
+  "log_path": "results/mockllm-usage.jsonl",
+  "default_model": "mock-chat",
+  "models": {
+    "mock-chat": {
+      "ttfb_ms": 15,
+      "inter_token_ms": 1,
+      "lengths": [
+        {
+          "min_tokens": 8,
+          "max_tokens": 48,
+          "weight": 0.7
+        },
+        {
+          "min_tokens": 48,
+          "max_tokens": 192,
+          "weight": 0.25
+        },
+        {
+          "min_tokens": 192,
+          "max_tokens": 1024,
+          "weight": 0.05
+        }
+      ],
+      "reasoning_fraction": 0,
+      "cached_prompt_fraction": 0.25,
+      "image_part_tokens": 0
+    },
+    "mock-long": {
+      "ttfb_ms": 60,
+      "inter_token_ms": 3,
+      "lengths": [
+        {
+          "min_tokens": 8,
+          "max_tokens": 64,
+          "weight": 0.55
+        },
+        {
+          "min_tokens": 64,
+          "max_tokens": 256,
+          "weight": 0.3
+        },
+        {
+          "min_tokens": 256,
+          "max_tokens": 768,
+          "weight": 0.12
+        },
+        {
+          "min_tokens": 768,
+          "max_tokens": 4096,
+          "weight": 0.03
+        }
+      ],
+      "reasoning_fraction": 0,
+      "cached_prompt_fraction": 0.1,
+      "image_part_tokens": 0
+    },
+    "mock-reason": {
+      "ttfb_ms": 400,
+      "inter_token_ms": 2,
+      "lengths": [
+        {
+          "min_tokens": 64,
+          "max_tokens": 512,
+          "weight": 0.6
+        },
+        {
+          "min_tokens": 512,
+          "max_tokens": 2048,
+          "weight": 0.35
+        },
+        {
+          "min_tokens": 2048,
+          "max_tokens": 8192,
+          "weight": 0.05
+        }
+      ],
+      "reasoning_fraction": 0.65,
+      "cached_prompt_fraction": 0,
+      "image_part_tokens": 0
+    }
+  },
+  "fallback_to_default_model": false,
+  "always_stream_usage": false,
+  "default_tenant": "anonymous",
+  "faults": {
+    "down": false,
+    "status_code": 0,
+    "status_body": "",
+    "retry_after_s": 0,
+    "error_rate": 0,
+    "added_latency_ms": 0,
+    "tail_latency_ms": 0,
+    "tail_latency_rate": 0,
+    "hang_ms": 0,
+    "mid_stream_abort_after": 0,
+    "mid_stream_stall_ms": 0,
+    "malformed_sse": false,
+    "malformed_json": false,
+    "omit_usage_frame": false
+  }
+}
