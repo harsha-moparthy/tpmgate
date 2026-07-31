@@ -1,0 +1,79 @@
+name: ci
+
+# Everything here runs offline with no credentials. The limiter is exercised
+# against a real Redis and a local mock provider, so CI reproduces the project's
+# central claims — no concurrent over-admission, idempotent settlement, and the
+# adversarial-traffic bounds — on every push rather than leaving them as committed
+# numbers a reader has to trust.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          check-latest: true
+          # This project has zero external dependencies, so there is no go.sum and
+          # nothing to cache. Leaving the cache on makes every run log a spurious
+          # "Dependencies file is not found" warning for a file that correctly does
+          # not exist.
+          cache: false
+
+      # A real Redis, not a fake. Every property this project claims rests on Redis
+      # semantics — script atomicity, TIME, and Lua 5.1's silent loss of precision
+      # above 2^53 — that a fake would have to reimplement and would therefore be
+      # free to get wrong in the same direction as the code under test. The test
+      # harness starts its own server per test, so all that is needed here is the
+      # binary on PATH.
+      - name: install redis
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y redis-server
+          redis-server --version
+
+      - name: format
+        run: |
+          test -z "$(gofmt -l .)" || { echo "gofmt: these files need formatting:"; gofmt -l .; exit 1; }
+
+      - name: vet
+        run: go vet ./...
+
+      - name: build
+        run: go build ./...
+
+      # The Lua scripts are compiled by SCRIPT LOAD, so this catches a syntax error
+      # in the enforcement logic at build time rather than on the first admission.
+      - name: lua scripts compile
+        run: make scripts
+
+      # The race detector is not optional here. A distributed limiter is a
+      # concurrency artifact end to end, and a data race in the connection pool
+      # would hand one tenant another tenant's admission decision — a bug that
+      # shows up in production as an inexplicably generous limiter rather than as a
+      # crash.
+      - name: test (race)
+        run: go test ./... -race -count=1
+
+      # Fuzz the RESP codec briefly. Framing is the one place a parser bug silently
+      # corrupts every reply instead of failing loudly.
+      - name: fuzz resp framing
+        run: go test ./internal/resp/ -run=Fuzz -fuzz=FuzzReadValue -fuzztime=20s
+
+      # The end-to-end gate: real traffic through the limiter against a mock
+      # provider, with the ledger reconciled against the provider's independently
+      # written usage log.
+      - name: end-to-end self-check
+        run: |
+          make build
+          ./scripts/selfcheck.sh
+
+      # The adversarial suite as a CI gate rather than a number in the README. If a
+      # change makes the limiter over-admit under hostile traffic, this fails.
+      - name: adversarial bounds
+        run: make bench-adversarial RESULTS=/tmp/ci-results
