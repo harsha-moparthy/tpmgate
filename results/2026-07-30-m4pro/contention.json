@@ -1,0 +1,14 @@
+{
+  "nodes": 3,
+  "attempts": 20000,
+  "concurrency": 32,
+  "estimate_per_request": 1000,
+  "capacity_tokens": 2000000,
+  "admitted": 2000,
+  "expected_max": 2000,
+  "rejected": 18000,
+  "errors": 0,
+  "reserved_tokens": 2000000,
+  "over_admitted_requests": 0,
+  "exact": true
+}

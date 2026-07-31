@@ -1,0 +1,37 @@
+{
+  "operations": 20000,
+  "concurrency": 32,
+  "nodes": 3,
+  "errors": 0,
+  "duration_ms": 1125.392,
+  "ops_per_sec": 17771.574171447737,
+  "admit_latency_ms": {
+    "max": 8.282,
+    "mean": 0.8052933000000003,
+    "min": 0.303,
+    "p50": 0.789,
+    "p90": 0.987,
+    "p99": 1.293,
+    "p99_9": 6.802
+  },
+  "settle_latency_ms": {
+    "max": 4.159,
+    "mean": 0.7945185499999979,
+    "min": 0.244,
+    "p50": 0.786,
+    "p90": 0.987,
+    "p99": 1.249,
+    "p99_9": 2.794
+  },
+  "baseline_ping_ms": {
+    "max": 2.331,
+    "mean": 0.7911164000000009,
+    "min": 0.064,
+    "p50": 0.788,
+    "p90": 0.986,
+    "p99": 1.172,
+    "p99_9": 2.287
+  },
+  "script_overhead_ms_p50": 0.0010000000000000009,
+  "note": "Client-observed round trips over loopback: an UPPER BOUND on what the limiter adds, since they include the client's own cost and the transport. Read them against baseline_ping_ms, measured on the same connections under the same load — on the development machine the loopback floor alone is over 1ms, so the absolute admit latency is mostly transport rather than enforcement. script_overhead_ms_p50 (admit p50 minus ping p50) is the marginal cost of the enforcement script, and is the number that describes the limiter rather than the network. Quantiles are exact order statistics (nearest-rank) over the full sample, never histogram interpolations. Each request costs two round trips (admit + settle), which is inherent to estimate-then-reconcile rather than an implementation choice."
+}

@@ -1,0 +1,6 @@
+{
+  "go_version": "go1.26.5",
+  "goarch": "arm64",
+  "goos": "darwin",
+  "num_cpu": 14
+}

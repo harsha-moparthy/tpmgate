@@ -1,0 +1,11 @@
+{
+  "reservations_abandoned": 5000,
+  "batch_size": 256,
+  "rounds": 20,
+  "swept_total": 5000,
+  "reclaimed_tokens": 5000000,
+  "duration_ms": 7.135,
+  "reservations_per_sec": 700742.2682550718,
+  "fully_recovered": true,
+  "note": "Each round is one bounded Lua call reclaiming at most 256 reservations. The bound exists because Redis runs scripts on one thread without preemption: an unbounded sweep would stall every other tenant's admission decision for its duration."
+}

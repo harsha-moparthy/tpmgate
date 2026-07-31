@@ -1,0 +1,25 @@
+{
+  "requests": 2000,
+  "total_estimated_tokens": 998350,
+  "total_actual_tokens": 2794499,
+  "tokens_over_estimated": 199751,
+  "tokens_under_estimated": 1995900,
+  "count_over_estimated": 800,
+  "count_under_estimated": 800,
+  "settlements_applied": 2000,
+  "settlements_unknown": 200,
+  "repeat_settlements": 200,
+  "repeat_settlements_wrongly_applied": 0,
+  "available_before_repeats": 7252013,
+  "available_after_repeats": 7254045,
+  "idempotency_verified": true,
+  "actual_over_estimate_ratio": {
+    "max": 10,
+    "mean": 2.799744386704799,
+    "min": 0.24666666666666667,
+    "p50": 1,
+    "p90": 10,
+    "p99": 10,
+    "p99_9": 10
+  }
+}
